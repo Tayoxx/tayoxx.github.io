@@ -8,6 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="PrintOps Log" />
+  <link rel="manifest" href="./manifest.json" />
   <title>PrintOps Log — ICT & Print Shop</title>
 
   <!-- Tailwind CSS -->
@@ -64,7 +65,7 @@
         </div>
         <div class="min-w-0">
           <h1 class="text-base font-extrabold leading-tight truncate text-white">PrintOps Log</h1>
-          <p class="text-[11px] text-slate-400 leading-tight truncate">Ado-Ekiti ICT &bull; v3 Local</p>
+          <p class="text-[11px] text-slate-400 leading-tight truncate">Ado-Ekiti ICT &bull; v3.1 Local</p>
         </div>
       </div>
 
@@ -106,6 +107,32 @@
         </div>
       </div>
 
+      <!-- Shop Hours Card -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-extrabold text-white">Shop Hours</h2>
+          <span id="hoursWorkedBadge" class="text-[11px] font-bold text-emerald-400">Worked: —</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400 font-semibold">Arrived</span>
+              <button type="button" onclick="stampShopTime('arrived')" class="text-[10px] font-bold text-emerald-400 hover:underline">Now</button>
+            </div>
+            <input type="time" id="shopArrived" onchange="saveShopHours()"
+              class="w-full px-2.5 py-2 rounded-xl bg-slate-800 border border-slate-700 font-bold text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400 font-semibold">Closed</span>
+              <button type="button" onclick="stampShopTime('closed')" class="text-[10px] font-bold text-rose-400 hover:underline">Now</button>
+            </div>
+            <input type="time" id="shopClosed" onchange="saveShopHours()"
+              class="w-full px-2.5 py-2 rounded-xl bg-slate-800 border border-slate-700 font-bold text-white focus:outline-none focus:ring-2 focus:ring-rose-500" />
+          </div>
+        </div>
+      </div>
+
       <!-- Calm Service & Strict Savings Card -->
       <div class="bg-slate-900 border border-sky-500/30 rounded-2xl p-4 space-y-3">
         <div class="flex items-start justify-between gap-2">
@@ -136,4 +163,1172 @@
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
           <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Customers Today</p>
-          <p id
+          <p id="kpiCustomers" class="text-2xl font-extrabold text-white mt-1">0</p>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
+          <p class="text-[11px] font-semibold uppercase tracking-wide text-emerald-400">Net Profit</p>
+          <p id="kpiNet" class="text-2xl font-extrabold text-emerald-400 mt-1">₦0</p>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
+          <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Cash Total</p>
+          <p id="kpiCash" class="text-xl font-extrabold text-white mt-1">₦0</p>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5">
+          <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Transfer Total</p>
+          <p id="kpiTransfer" class="text-xl font-extrabold text-white mt-1">₦0</p>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 col-span-2 sm:col-span-2 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wide text-rose-400">Expenses Today</p>
+            <p id="kpiExpenses" class="text-xl font-extrabold text-rose-400 mt-0.5">₦0</p>
+          </div>
+          <button onclick="switchTab('log')" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition active:scale-95">
+            + Log Job
+          </button>
+        </div>
+      </div>
+
+      <!-- Daily Chess Reminder Card (CCTv & WOW) -->
+      <div class="bg-gradient-to-br from-slate-900 to-slate-850 border border-emerald-500/30 rounded-2xl p-4 space-y-3 shadow-sm">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">♟️</span>
+            <div>
+              <h2 class="text-sm font-extrabold text-white">Daily Chess Reminder</h2>
+              <p class="text-[11px] text-emerald-400 font-medium">CCTv &bull; WOW</p>
+            </div>
+          </div>
+          <button id="chessToggleBtn" onclick="toggleChessReviewed()"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold border transition active:scale-95 shrink-0">
+            Mark Reviewed
+          </button>
+        </div>
+
+        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 space-y-2.5 text-xs leading-relaxed text-slate-200">
+          <p>
+            <strong class="text-emerald-400">Number 1: CCTv: Checks, Captures and Threats.</strong><br />
+            Always look for potential checks, captures and threats from your opponents, and if you can deliver any checks, captures or threats yourself.
+          </p>
+          <p>
+            <strong class="text-emerald-400">Number 2: WOW: What my Opponent Wants.</strong><br />
+            Before making a move, ask yourself what your opponent wants to achieve by making the last move he made. That would help.
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Stock & Start-of-Year Checklist -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-extrabold text-white">Stock &amp; Start-of-Year Checklist</h2>
+            <p class="text-[11px] text-slate-400">Tap as you restock or service</p>
+          </div>
+          <button onclick="resetStockChecklist()" class="text-[11px] font-semibold text-slate-400 hover:text-white px-2 py-1 rounded-lg bg-slate-800">
+            Reset
+          </button>
+        </div>
+
+        <div class="space-y-2 text-sm">
+          <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-950/60 border border-slate-800 cursor-pointer hover:border-slate-700">
+            <span class="flex items-center gap-3 min-w-0">
+              <input type="checkbox" id="stkGen" onchange="saveStockChecklist()" class="w-4 h-4 accent-emerald-500 rounded shrink-0" />
+              <span class="text-slate-200 font-medium truncate">Service Generator</span>
+            </span>
+            <span class="text-xs font-bold text-slate-400 shrink-0">~₦3,000</span>
+          </label>
+
+          <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-950/60 border border-slate-800 cursor-pointer hover:border-slate-700">
+            <span class="flex items-center gap-3 min-w-0">
+              <input type="checkbox" id="stkPaper" onchange="saveStockChecklist()" class="w-4 h-4 accent-emerald-500 rounded shrink-0" />
+              <span class="text-slate-200 font-medium">2× Deli 500-sheet Paper Bundles</span>
+            </span>
+            <span class="text-xs font-bold text-slate-400 shrink-0 text-right">₦10k–₦11k</span>
+          </label>
+
+          <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-950/60 border border-slate-800 cursor-pointer hover:border-slate-700">
+            <span class="flex items-center gap-3 min-w-0">
+              <input type="checkbox" id="stkToner" onchange="saveStockChecklist()" class="w-4 h-4 accent-emerald-500 rounded shrink-0" />
+              <span class="text-slate-200 font-medium">1× New Toner / Refill</span>
+            </span>
+            <span class="text-xs font-bold text-slate-400 shrink-0">₦3,000 / ₦1,000</span>
+          </label>
+
+          <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-950/60 border border-slate-800 cursor-pointer hover:border-slate-700">
+            <span class="flex items-center gap-3 min-w-0">
+              <input type="checkbox" id="stkRibbon" onchange="saveStockChecklist()" class="w-4 h-4 accent-emerald-500 rounded shrink-0" />
+              <span class="text-slate-200 font-medium">Photo Ribbon (~18 sheets)</span>
+            </span>
+            <span class="text-xs font-bold text-slate-400 shrink-0">~₦10,500</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Saturday Corper Hike Reminder Card -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-extrabold text-white">Saturday Corper Hike Card</h2>
+            <p class="text-[11px] text-slate-400">Spend prudently &bull; Build genuine rapport &amp; referrals</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">
+            <span id="corperRefCount">0</span> Referrals
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
+            <span class="text-slate-300 font-semibold">Budget Cap (₦)</span>
+            <input type="number" id="hikeBudget" min="0" step="500" oninput="saveHikeState()" placeholder="5000"
+              class="w-24 px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-right font-bold text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800 cursor-pointer">
+            <input type="checkbox" id="hikeWhatsApp" onchange="saveHikeState()" class="w-4 h-4 accent-emerald-500 rounded" />
+            <span class="text-slate-200 font-medium">WhatsApp / contact ready</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LOG JOB ==================== -->
+    <section id="tab-log" class="hidden space-y-4 no-print">
+      <form id="jobForm" onsubmit="handleSaveJob(event)" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-base font-extrabold text-white">Quick Log Job</h2>
+          <div class="flex items-center gap-1.5">
+            <input type="date" id="jobDate" required
+              class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs font-semibold text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input type="time" id="jobTime" required
+              class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs font-semibold text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">1. Tap Service</p>
+          <div class="grid grid-cols-2 gap-2" id="serviceMenuGrid"></div>
+        </div>
+
+        <div id="bargainContainer" class="hidden bg-slate-950/70 border border-slate-800 rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Unit Price / Bargain</span>
+            <span id="serviceCostHint" class="text-[11px] text-slate-400"></span>
+          </div>
+          <div id="bargainChips" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Job Description</label>
+            <input type="text" id="jobDesc" required placeholder="Select a service above or type..."
+              class="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1">Unit (₦)</label>
+              <input type="number" id="jobUnitPrice" min="0" step="10" oninput="recalcJobTotal()" required placeholder="0"
+                class="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm font-bold text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1">Qty / Pages</label>
+              <input type="number" id="jobQty" min="1" step="1" value="1" oninput="recalcJobTotal()" required
+                class="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm font-bold text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-emerald-400 mb-1">Total (₦)</label>
+              <input type="number" id="jobTotal" min="0" step="10" required placeholder="0"
+                class="w-full px-3 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-sm font-extrabold text-emerald-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Customer Name <span class="font-normal text-slate-500">(optional)</span></label>
+          <input type="text" id="jobCustomer" placeholder="e.g. Walk-in / Corper Grace"
+            class="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Confidentiality Rating</p>
+          <div class="grid grid-cols-3 gap-1.5" id="tierPills">
+            <button type="button" onclick="setTier('Tier 1 - Routine')" data-tier="Tier 1 - Routine"
+              class="tier-pill py-2 px-2 rounded-xl text-[11px] font-bold border transition">Tier 1<br/><span class="font-normal opacity-80">Routine</span></button>
+            <button type="button" onclick="setTier('Tier 2 - Sensitive')" data-tier="Tier 2 - Sensitive"
+              class="tier-pill py-2 px-2 rounded-xl text-[11px] font-bold border transition">Tier 2<br/><span class="font-normal opacity-80">Sensitive</span></button>
+            <button type="button" onclick="setTier('Tier 3 - Strictly Confidential')" data-tier="Tier 3 - Strictly Confidential"
+              class="tier-pill py-2 px-2 rounded-xl text-[11px] font-bold border transition">Tier 3<br/><span class="font-normal opacity-80">Confidential</span></button>
+          </div>
+          <input type="hidden" id="jobTier" value="Tier 1 - Routine" />
+        </div>
+
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Payment Status</p>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" onclick="setPayment('Cash')" id="payBtnCash" class="py-2.5 rounded-xl text-xs font-bold border transition">Cash</button>
+            <button type="button" onclick="setPayment('Transfer')" id="payBtnTransfer" class="py-2.5 rounded-xl text-xs font-bold border transition">Transfer</button>
+            <button type="button" onclick="setPayment('Pending Debt')" id="payBtnDebt" class="py-2.5 rounded-xl text-xs font-bold border transition">Pending Debt</button>
+          </div>
+          <input type="hidden" id="jobPayment" value="Cash" />
+        </div>
+
+        <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-950/60 border border-slate-800 cursor-pointer">
+          <input type="checkbox" id="jobCorperRef" class="w-4 h-4 accent-emerald-500 rounded" />
+          <span class="text-xs font-semibold text-slate-200">NYSC Corper Referral (from Saturday hike / contact)</span>
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold transition active:scale-[0.99]">
+            Save Job
+          </button>
+          <button type="button" onclick="openWhatsAppReceipt()" class="w-full py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-emerald-500/30 text-sm font-bold transition active:scale-[0.99]">
+            WhatsApp Receipt
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== TAB 3: EXPENSES & RECORDS ==================== -->
+    <section id="tab-records" class="hidden space-y-4 no-print">
+
+      <form id="expenseForm" onsubmit="handleSaveExpense(event)" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold text-white">Quick Expense Logger</h2>
+          <input type="date" id="expDate" required
+            class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs font-semibold text-white focus:outline-none focus:ring-2 focus:ring-rose-500" />
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="selectExpensePreset('Business Savings (Strict)', 2000, false)" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-bold text-emerald-300 transition">Savings (₦2k)</button>
+          <button type="button" onclick="selectExpensePreset('Generator Fuel (₦1,200/L)', 1200, true)" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-300 border border-slate-700 text-xs font-semibold text-slate-200 transition">Fuel (₦1,200/L)</button>
+          <button type="button" onclick="selectExpensePreset('Generator Servicing', 3000, false)" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-300 border border-slate-700 text-xs font-semibold text-slate-200 transition">Gen Servicing (₦3k)</button>
+          <button type="button" onclick="selectExpensePreset('Deli 500-sheet Paper', 5000, false)" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-300 border border-slate-700 text-xs font-semibold text-slate-200 transition">Paper (₦5,000)</button>
+          <button type="button" onclick="selectExpensePreset('Deli 500-sheet Paper', 5500, false)" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-300 border border-slate-700 text-xs font-semibold text-slate-200 transition">Paper (₦5,500)</button>
+          <button type="button" onclick="selectExpensePreset('Toner Cartridge', 3000, false)" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-300 border border-slate-700 text-xs font-semibold text-slate-200 transition">New Toner (₦3k)</button>
+          <button type="button" onclick="selectExpensePreset('Toner Refill', 1000, false)" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-300 border border-slate-700 text-xs font-semibold text-slate-200 transition">Toner Refill (₦1k)</button>
+          <button type="button" onclick="selectExpensePreset('Photo Ribbon (~18 sheets)', 10500, false)" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-300 border border-slate-700 text-xs font-semibold text-slate-200 transition">Photo Ribbon (₦10.5k)</button>
+          <button type="button" onclick="selectExpensePreset('Data / Airtime', '', false)" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-300 border border-slate-700 text-xs font-semibold text-slate-200 transition">Data / Airtime</button>
+          <button type="button" onclick="selectExpensePreset('', '', false)" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300 transition">Other</button>
+        </div>
+
+        <div id="fuelHelper" class="hidden bg-slate-950/70 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between gap-2">
+          <span class="text-xs text-slate-300 font-semibold">Fuel Litres (₦1,200/L):</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="setFuelLitres(1)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-emerald-500/20 text-xs font-bold text-white">1L</button>
+            <button type="button" onclick="setFuelLitres(2)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-emerald-500/20 text-xs font-bold text-white">2L</button>
+            <button type="button" onclick="setFuelLitres(5)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-emerald-500/20 text-xs font-bold text-white">5L</button>
+            <input type="number" id="fuelLitresInput" min="0.5" step="0.5" placeholder="L" oninput="calcFuelFromInput()"
+              class="w-16 px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs font-bold text-white text-center focus:outline-none focus:ring-2 focus:ring-rose-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <input type="text" id="expItem" required placeholder="Expense item..."
+            class="sm:col-span-2 px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-rose-500" />
+          <input type="number" id="expAmount" min="0" step="50" required placeholder="Amount (₦)"
+            class="px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm font-bold text-rose-300 focus:outline-none focus:ring-2 focus:ring-rose-500" />
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-extrabold transition active:scale-[0.99]">
+          Save Expense
+        </button>
+      </form>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-extrabold text-white">History &amp; Records</h2>
+          <div class="flex gap-2">
+            <button onclick="exportCSV()" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-xs font-bold transition">
+              Export CSV
+            </button>
+            <button onclick="openClearModal()" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 text-xs font-bold transition">
+              Clear All
+            </button>
+          </div>
+        </div>
+
+        <input type="text" id="historySearch" oninput="renderHistory()" placeholder="Search customer, service, expense..."
+          class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+
+        <div class="flex gap-1.5 overflow-x-auto pb-1" id="historyFilterChips">
+          <button onclick="setHistoryFilter('all')" data-filter="all" class="hist-chip px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition">All</button>
+          <button onclick="setHistoryFilter('job')" data-filter="job" class="hist-chip px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition">Jobs</button>
+          <button onclick="setHistoryFilter('expense')" data-filter="expense" class="hist-chip px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition">Expenses</button>
+          <button onclick="setHistoryFilter('debt')" data-filter="debt" class="hist-chip px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition">Pending Debt</button>
+          <button onclick="setHistoryFilter('tier3')" data-filter="tier3" class="hist-chip px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition">Tier 3 Confidential</button>
+        </div>
+
+        <div id="historyList" class="space-y-2.5"></div>
+        <div id="historyEmpty" class="hidden py-8 text-center text-sm text-slate-500">No records match your filter.</div>
+      </div>
+    </section>
+
+    <!-- ==================== PRINTABLE SATURDAY SHEET ==================== -->
+    <section id="printSheet" class="hidden bg-white text-slate-900 p-6 rounded-2xl space-y-4">
+      <div class="flex items-start justify-between border-b border-slate-300 pb-3">
+        <div>
+          <h2 class="text-xl font-extrabold">PrintOps Log — Saturday Weekly Profit Sheet</h2>
+          <p id="printRangeLabel" class="text-xs text-slate-600 mt-0.5"></p>
+        </div>
+        <button onclick="closeSaturdayPrintView()" class="no-print px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold">Close</button>
+      </div>
+      <div id="printSummaryBody" class="space-y-3 text-sm"></div>
+      <div class="no-print pt-2">
+        <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Print / Save PDF</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Tab Navigation -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-slate-900/95 backdrop-blur border-t border-slate-800 safe-nav-pb no-print">
+    <div class="max-w-3xl mx-auto grid grid-cols-3 h-16">
+      <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-emerald-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+        </svg>
+        <span class="text-[11px] font-bold">Dashboard</span>
+      </button>
+
+      <button onclick="switchTab('log')" data-tab="log" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+        </svg>
+        <span class="text-[11px] font-semibold">Log Job</span>
+      </button>
+
+      <button onclick="switchTab('records')" data-tab="records" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+        </svg>
+        <span class="text-[11px] font-semibold">Expenses &amp; Records</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PIN Lock Modal -->
+  <div id="pinModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-xs w-full p-5 shadow-2xl space-y-4">
+      <h3 id="pinTitle" class="text-base font-extrabold text-white">Unlock Figures</h3>
+      <p id="pinDesc" class="text-xs text-slate-300">Enter your 4–8 digit PIN to show profit and money figures.</p>
+      <input type="password" id="pinInput" inputmode="numeric" maxlength="8" placeholder="••••"
+        class="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-center text-lg font-extrabold tracking-widest text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+      <div class="flex justify-end gap-2">
+        <button onclick="closePinModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">Cancel</button>
+        <button onclick="submitPinModal()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clear All Confirmation Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+      <h3 class="text-base font-extrabold text-white">Clear All Records?</h3>
+      <p class="text-sm text-slate-300">This deletes all logged jobs and expenses from this device. Export a CSV backup first if you need to keep them.</p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeClearModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">Cancel</button>
+        <button onclick="confirmClearAll()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">Yes, Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold shadow-xl no-print"></div>
+
+  <script>
+    const KEYS = {
+      records: 'printops_v3_records',
+      legacyRecords: 'printops_v2_records',
+      hours: 'printops_v3_hours',
+      stock: 'printops_v3_stock',
+      chess: 'printops_v3_chess',
+      calm: 'printops_v3_calm',
+      savingsGoal: 'printops_v3_savings_goal',
+      hike: 'printops_v3_hike',
+      pin: 'printops_v3_pin'
+    };
+
+    const SERVICES = [
+      { id: 'passport', label: 'Passport / Ribbon Print', std: 1500, bargains: [1000], hint: 'Cost: ~₦10,500 ribbon / ~18 sheets', tier: 'Tier 1 - Routine' },
+      { id: 'color_copy', label: 'Colored Photocopy', std: 500, bargains: [400, 350, 300], hint: 'Per page bargain tiers', tier: 'Tier 1 - Routine' },
+      { id: 'bw_print', label: 'B&W Printing', std: 200, bargains: [150, 100], hint: 'Per page bargain tiers', tier: 'Tier 1 - Routine' },
+      { id: 'bw_copy', label: 'B&W Photocopy', std: 100, bargains: [70, 50], hint: 'Per page bargain tiers', tier: 'Tier 1 - Routine' },
+      { id: 'laminate', label: 'Lamination', std: 300, bargains: [], hint: 'Standard rate', tier: 'Tier 1 - Routine' },
+      { id: 'cv', label: 'CV Writing & Print', std: 500, bargains: [], hint: 'Standard rate', tier: 'Tier 2 - Sensitive' },
+      { id: 'portal', label: 'Online Portal Clearance', std: '', bargains: [], hint: 'Enter custom service fee', tier: 'Tier 2 - Sensitive' }
+    ];
+
+    let records = [];
+    let activeServiceId = null;
+    let historyFilter = 'all';
+    let figuresHidden = false;
+    let pinMode = 'unlock';
+
+    function todayISO() {
+      const n = new Date();
+      return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+    }
+
+    function nowTimeHHMM() {
+      const n = new Date();
+      return `${String(n.getHours()).padStart(2, '0')}:${String(n.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function calcDuration(start, end) {
+      if (!start || !end) return '—';
+      const [sh, sm] = start.split(':').map(Number);
+      const [eh, em] = end.split(':').map(Number);
+      let mins = (eh * 60 + em) - (sh * 60 + sm);
+      if (mins < 0) mins += 1440;
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return `${h}h ${m}m`;
+    }
+
+    function naira(v) {
+      return '₦' + (Number(v) || 0).toLocaleString('en-NG');
+    }
+
+    function maskMoney(v) {
+      return figuresHidden ? '₦•••' : naira(v);
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function loadRecords() {
+      try {
+        const v3 = localStorage.getItem(KEYS.records);
+        if (v3 !== null) {
+          records = JSON.parse(v3) || [];
+          return;
+        }
+        const v2 = localStorage.getItem(KEYS.legacyRecords);
+        records = v2 ? (JSON.parse(v2) || []) : [];
+        if (records.length) saveRecords();
+      } catch (e) {
+        records = [];
+      }
+    }
+
+    function saveRecords() {
+      localStorage.setItem(KEYS.records, JSON.stringify(records));
+    }
+
+    // ---- Shop Hours ----
+    function loadShopHoursMap() {
+      try { return JSON.parse(localStorage.getItem(KEYS.hours) || '{}'); }
+      catch (e) { return {}; }
+    }
+
+    function renderShopHours() {
+      const date = document.getElementById('dashboardDate').value || todayISO();
+      const entry = loadShopHoursMap()[date] || {};
+      document.getElementById('shopArrived').value = entry.arrived || '';
+      document.getElementById('shopClosed').value = entry.closed || '';
+      document.getElementById('hoursWorkedBadge').textContent = 'Worked: ' + calcDuration(entry.arrived, entry.closed);
+    }
+
+    function saveShopHours() {
+      const date = document.getElementById('dashboardDate').value || todayISO();
+      const map = loadShopHoursMap();
+      map[date] = {
+        arrived: document.getElementById('shopArrived').value,
+        closed: document.getElementById('shopClosed').value
+      };
+      localStorage.setItem(KEYS.hours, JSON.stringify(map));
+      document.getElementById('hoursWorkedBadge').textContent = 'Worked: ' + calcDuration(map[date].arrived, map[date].closed);
+    }
+
+    function stampShopTime(field) {
+      const t = nowTimeHHMM();
+      if (field === 'arrived') document.getElementById('shopArrived').value = t;
+      else document.getElementById('shopClosed').value = t;
+      saveShopHours();
+      toast(`${field === 'arrived' ? 'Arrival' : 'Closing'} time set to ${t}`);
+    }
+
+    // ---- PIN Privacy Lock ----
+    async function hashPin(pin) {
+      const enc = new TextEncoder().encode(pin);
+      const buf = await crypto.subtle.digest('SHA-256', enc);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function updatePrivacyBtn() {
+      const btn = document.getElementById('privacyBtn');
+      const hasPin = !!localStorage.getItem(KEYS.pin);
+      if (figuresHidden) {
+        btn.textContent = 'Show Figures';
+        btn.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition';
+      } else {
+        btn.textContent = hasPin ? 'Lock Figures' : 'Set PIN / Hide';
+        btn.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition';
+      }
+    }
+
+    function togglePrivacyLock() {
+      const storedHash = localStorage.getItem(KEYS.pin);
+      if (figuresHidden) {
+        if (!storedHash) {
+          figuresHidden = false;
+          updatePrivacyBtn();
+          renderDashboard();
+          renderHistory();
+          return;
+        }
+        pinMode = 'unlock';
+        document.getElementById('pinTitle').textContent = 'Unlock Figures';
+        document.getElementById('pinDesc').textContent = 'Enter your PIN to reveal profit and totals.';
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinModal').classList.remove('hidden');
+        return;
+      }
+      if (!storedHash) {
+        pinMode = 'set';
+        document.getElementById('pinTitle').textContent = 'Set Privacy PIN';
+        document.getElementById('pinDesc').textContent = 'Create a 4–8 digit PIN to hide profit & figures at the counter.';
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinModal').classList.remove('hidden');
+        return;
+      }
+      figuresHidden = true;
+      updatePrivacyBtn();
+      renderDashboard();
+      renderHistory();
+      toast('Figures hidden');
+    }
+
+    function closePinModal() {
+      document.getElementById('pinModal').classList.add('hidden');
+    }
+
+    async function submitPinModal() {
+      const val = document.getElementById('pinInput').value.trim();
+      if (val.length < 4) {
+        toast('Use at least 4 digits');
+        return;
+      }
+      const digest = await hashPin(val);
+      if (pinMode === 'set') {
+        localStorage.setItem(KEYS.pin, digest);
+        figuresHidden = true;
+        closePinModal();
+        updatePrivacyBtn();
+        renderDashboard();
+        renderHistory();
+        toast('PIN set & figures hidden');
+      } else {
+        const stored = localStorage.getItem(KEYS.pin);
+        if (digest === stored) {
+          figuresHidden = false;
+          closePinModal();
+          updatePrivacyBtn();
+          renderDashboard();
+          renderHistory();
+          toast('Figures unlocked');
+        } else {
+          toast('Wrong PIN');
+        }
+      }
+    }
+
+    // ---- Calm Service & Savings ----
+    function loadSavingsGoal() {
+      document.getElementById('dailySaveGoal').value = localStorage.getItem(KEYS.savingsGoal) || '2000';
+      renderCalmState();
+    }
+
+    function saveSavingsGoal() {
+      localStorage.setItem(KEYS.savingsGoal, document.getElementById('dailySaveGoal').value || '0');
+    }
+
+    function renderCalmState() {
+      const done = localStorage.getItem(KEYS.calm) === todayISO();
+      const btn = document.getElementById('calmToggleBtn');
+      btn.textContent = done ? '✓ Calm Today' : 'Calm Check';
+      btn.className = done
+        ? 'px-3 py-1.5 rounded-xl text-xs font-bold border border-sky-500/40 bg-sky-500/20 text-sky-300 transition active:scale-95 shrink-0'
+        : 'px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-600 bg-slate-800 text-slate-200 hover:bg-slate-700 transition active:scale-95 shrink-0';
+    }
+
+    function toggleCalmCheck() {
+      if (localStorage.getItem(KEYS.calm) === todayISO()) {
+        localStorage.removeItem(KEYS.calm);
+      } else {
+        localStorage.setItem(KEYS.calm, todayISO());
+        toast('Calm & happy service checked!');
+      }
+      renderCalmState();
+    }
+
+    function quickLogSavings() {
+      const goal = Math.max(0, Number(document.getElementById('dailySaveGoal').value) || 2000);
+      const date = document.getElementById('dashboardDate').value || todayISO();
+      records.unshift({
+        id: 'e_' + Date.now(),
+        type: 'expense',
+        date,
+        desc: 'Business Savings (Strict Reserve)',
+        amount: goal,
+        customer: '—',
+        tier: '',
+        payment: 'Transfer',
+        qty: 1,
+        unitPrice: 0,
+        corperReferral: false
+      });
+      saveRecords();
+      renderDashboard();
+      renderHistory();
+      toast(`Saved ${naira(goal)} reserve`);
+    }
+
+    // ---- Navigation ----
+    function switchTab(tab) {
+      document.getElementById('printSheet').classList.add('hidden');
+      ['dashboard', 'log', 'records'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle('text-emerald-400', active);
+        btn.classList.toggle('text-slate-400', !active);
+        btn.querySelector('span').classList.toggle('font-bold', active);
+        btn.querySelector('span').classList.toggle('font-semibold', !active);
+      });
+      if (tab === 'dashboard') renderDashboard();
+      if (tab === 'log') document.getElementById('jobTime').value = nowTimeHHMM();
+      if (tab === 'records') renderHistory();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpToToday() {
+      document.getElementById('dashboardDate').value = todayISO();
+      renderDashboard();
+    }
+
+    function jumpToPendingDebt() {
+      setHistoryFilter('debt');
+      switchTab('records');
+    }
+
+    // ---- Dashboard ----
+    function renderDashboard() {
+      const date = document.getElementById('dashboardDate').value || todayISO();
+      let customers = 0, cash = 0, transfer = 0, expenses = 0;
+
+      records.forEach(r => {
+        if (r.date !== date) return;
+        if (r.type === 'job') {
+          customers++;
+          if (r.payment === 'Cash') cash += Number(r.amount) || 0;
+          if (r.payment === 'Transfer') transfer += Number(r.amount) || 0;
+        } else {
+          expenses += Number(r.amount) || 0;
+        }
+      });
+
+      const net = (cash + transfer) - expenses;
+      document.getElementById('kpiCustomers').textContent = customers;
+      document.getElementById('kpiCash').textContent = maskMoney(cash);
+      document.getElementById('kpiTransfer').textContent = maskMoney(transfer);
+      document.getElementById('kpiExpenses').textContent = maskMoney(expenses);
+      document.getElementById('kpiNet').textContent = maskMoney(net);
+
+      const debtCount = records.filter(r => r.type === 'job' && r.payment === 'Pending Debt').length;
+      const badge = document.getElementById('debtAlertBadge');
+      if (debtCount > 0) {
+        badge.textContent = `${debtCount} Pending Debt`;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      const corperRefs = records.filter(r => r.type === 'job' && r.corperReferral).length;
+      document.getElementById('corperRefCount').textContent = corperRefs;
+
+      renderShopHours();
+      renderChessState();
+      renderCalmState();
+    }
+
+    // ---- Saturday Weekly Print Sheet ----
+    function getSaturdayWeekBounds(refISO) {
+      const [y, m, d] = refISO.split('-').map(Number);
+      const ref = new Date(y, m - 1, d);
+      const day = ref.getDay();
+      const diffToSat = (6 - day + 7) % 7;
+      const sat = new Date(y, m - 1, d + diffToSat);
+      const mon = new Date(sat.getFullYear(), sat.getMonth(), sat.getDate() - 5);
+      const fmt = dt => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+      return { start: fmt(mon), end: fmt(sat) };
+    }
+
+    function openSaturdayPrintView() {
+      const ref = document.getElementById('dashboardDate').value || todayISO();
+      const { start, end } = getSaturdayWeekBounds(ref);
+      const weekRecs = records.filter(r => r.date >= start && r.date <= end);
+      const hoursMap = loadShopHoursMap();
+
+      let jobs = 0, cash = 0, transfer = 0, debt = 0, expenses = 0, savings = 0, refs = 0;
+      weekRecs.forEach(r => {
+        if (r.type === 'job') {
+          jobs++;
+          if (r.corperReferral) refs++;
+          if (r.payment === 'Cash') cash += Number(r.amount) || 0;
+          else if (r.payment === 'Transfer') transfer += Number(r.amount) || 0;
+          else if (r.payment === 'Pending Debt') debt += Number(r.amount) || 0;
+        } else {
+          const amt = Number(r.amount) || 0;
+          expenses += amt;
+          if (/saving/i.test(r.desc)) savings += amt;
+        }
+      });
+      const net = (cash + transfer) - expenses;
+
+      const hoursRows = Object.entries(hoursMap)
+        .filter(([d]) => d >= start && d <= end)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([d, h]) => `<div class="flex justify-between py-1 border-b border-slate-200"><span>${d}</span><span>${h.arrived || '—'} – ${h.closed || '—'} (${calcDuration(h.arrived, h.closed)})</span></div>`)
+        .join('');
+
+      document.getElementById('printRangeLabel').textContent = `Week Ending Saturday: ${start} to ${end}`;
+      document.getElementById('printSummaryBody').innerHTML = `
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3 border border-slate-300 rounded-xl"><strong>Jobs Completed:</strong> ${jobs}</div>
+          <div class="p-3 border border-slate-300 rounded-xl"><strong>Corper Referrals:</strong> ${refs}</div>
+          <div class="p-3 border border-slate-300 rounded-xl"><strong>Cash In:</strong> ${naira(cash)}</div>
+          <div class="p-3 border border-slate-300 rounded-xl"><strong>Transfer In:</strong> ${naira(transfer)}</div>
+          <div class="p-3 border border-slate-300 rounded-xl"><strong>Pending Debt:</strong> ${naira(debt)}</div>
+          <div class="p-3 border border-slate-300 rounded-xl"><strong>Expenses (incl. Savings):</strong> ${naira(expenses)}</div>
+          <div class="p-3 border border-slate-300 rounded-xl"><strong>Logged Savings:</strong> ${naira(savings)}</div>
+          <div class="p-3 border border-slate-900 rounded-xl font-extrabold"><strong>Weekly Net Profit:</strong> ${naira(net)}</div>
+        </div>
+        <div class="pt-2">
+          <p class="text-xs font-bold uppercase text-slate-600 mb-1">Shop Hours Logged</p>
+          <div class="text-xs">${hoursRows || '<p class="text-slate-500">No arrival/closing times recorded this week.</p>'}</div>
+        </div>
+        <p class="text-xs text-slate-600 pt-2">Reminder: Stay calm and happy with customers; be strict about saving to grow the business.</p>
+      `;
+
+      ['dashboard', 'log', 'records'].forEach(t => document.getElementById(`tab-${t}`).classList.add('hidden'));
+      document.getElementById('printSheet').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeSaturdayPrintView() {
+      document.getElementById('printSheet').classList.add('hidden');
+      switchTab('dashboard');
+    }
+
+    // ---- Chess Reminder ----
+    function renderChessState() {
+      const isReviewed = localStorage.getItem(KEYS.chess) === todayISO();
+      const btn = document.getElementById('chessToggleBtn');
+      btn.textContent = isReviewed ? '✓ Reviewed Today' : 'Mark Reviewed';
+      btn.className = isReviewed
+        ? 'px-3 py-1.5 rounded-xl text-xs font-bold border border-emerald-500/40 bg-emerald-500/20 text-emerald-300 transition active:scale-95 shrink-0'
+        : 'px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-600 bg-slate-800 text-slate-200 hover:bg-slate-700 transition active:scale-95 shrink-0';
+    }
+
+    function toggleChessReviewed() {
+      if (localStorage.getItem(KEYS.chess) === todayISO()) {
+        localStorage.removeItem(KEYS.chess);
+      } else {
+        localStorage.setItem(KEYS.chess, todayISO());
+        toast('CCTv & WOW reviewed for today!');
+      }
+      renderChessState();
+    }
+
+    // ---- Stock Checklist ----
+    function loadStockChecklist() {
+      try {
+        const s = JSON.parse(localStorage.getItem(KEYS.stock) || '{}');
+        document.getElementById('stkGen').checked = !!s.gen;
+        document.getElementById('stkPaper').checked = !!s.paper;
+        document.getElementById('stkToner').checked = !!s.toner;
+        document.getElementById('stkRibbon').checked = !!s.ribbon;
+      } catch (e) {}
+    }
+
+    function saveStockChecklist() {
+      localStorage.setItem(KEYS.stock, JSON.stringify({
+        gen: document.getElementById('stkGen').checked,
+        paper: document.getElementById('stkPaper').checked,
+        toner: document.getElementById('stkToner').checked,
+        ribbon: document.getElementById('stkRibbon').checked
+      }));
+    }
+
+    function resetStockChecklist() {
+      ['stkGen', 'stkPaper', 'stkToner', 'stkRibbon'].forEach(id => document.getElementById(id).checked = false);
+      saveStockChecklist();
+      toast('Stock checklist reset');
+    }
+
+    // ---- Saturday Hike Card ----
+    function loadHikeState() {
+      try {
+        const h = JSON.parse(localStorage.getItem(KEYS.hike) || '{}');
+        document.getElementById('hikeBudget').value = h.budget || '5000';
+        document.getElementById('hikeWhatsApp').checked = !!h.whatsapp;
+      } catch (e) {}
+    }
+
+    function saveHikeState() {
+      localStorage.setItem(KEYS.hike, JSON.stringify({
+        budget: document.getElementById('hikeBudget').value,
+        whatsapp: document.getElementById('hikeWhatsApp').checked
+      }));
+    }
+
+    // ---- Log Job Form ----
+    function renderServiceMenu() {
+      const grid = document.getElementById('serviceMenuGrid');
+      grid.innerHTML = SERVICES.map(s => {
+        const active = activeServiceId === s.id;
+        return `
+          <button type="button" onclick="selectService('${s.id}')"
+            class="text-left p-2.5 rounded-xl border transition active:scale-[0.98] ${active ? 'bg-emerald-500/15 border-emerald-500 text-emerald-300' : 'bg-slate-800/80 border-slate-700 text-slate-200 hover:border-slate-600'}">
+            <p class="text-xs font-bold leading-snug">${s.label}</p>
+            <p class="text-[11px] ${active ? 'text-emerald-400' : 'text-slate-400'} mt-0.5">${s.std ? naira(s.std) : 'Custom fee'}</p>
+          </button>`;
+      }).join('');
+    }
+
+    function selectService(id) {
+      activeServiceId = id;
+      const s = SERVICES.find(x => x.id === id);
+      if (!s) return;
+      renderServiceMenu();
+      document.getElementById('jobDesc').value = s.label;
+      document.getElementById('jobUnitPrice').value = s.std === '' ? '' : s.std;
+      document.getElementById('jobQty').value = 1;
+      setTier(s.tier);
+      recalcJobTotal();
+
+      const cont = document.getElementById('bargainContainer');
+      const chips = document.getElementById('bargainChips');
+      const hint = document.getElementById('serviceCostHint');
+      hint.textContent = s.hint || '';
+
+      if (s.std !== '' && s.bargains.length > 0) {
+        const prices = [s.std, ...s.bargains];
+        chips.innerHTML = prices.map((p, idx) => `
+          <button type="button" onclick="applyUnitPrice(${p})"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${idx === 0 ? 'bg-emerald-500 text-slate-950 border-emerald-500' : 'bg-slate-800 text-slate-200 border-slate-700 hover:border-emerald-500'}">
+            ${idx === 0 ? 'Std: ' : 'Bargain: '}${naira(p)}
+          </button>`).join('');
+        cont.classList.remove('hidden');
+      } else if (s.hint) {
+        chips.innerHTML = '';
+        cont.classList.remove('hidden');
+      } else {
+        cont.classList.add('hidden');
+      }
+    }
+
+    function applyUnitPrice(price) {
+      document.getElementById('jobUnitPrice').value = price;
+      recalcJobTotal();
+    }
+
+    function recalcJobTotal() {
+      const unit = Number(document.getElementById('jobUnitPrice').value) || 0;
+      const qty = Math.max(1, Number(document.getElementById('jobQty').value) || 1);
+      document.getElementById('jobTotal').value = unit * qty;
+    }
+
+    function setTier(tier) {
+      document.getElementById('jobTier').value = tier;
+      document.querySelectorAll('.tier-pill').forEach(btn => {
+        const t = btn.dataset.tier;
+        const active = t === tier;
+        if (active && t.startsWith('Tier 1')) {
+          btn.className = 'tier-pill py-2 px-2 rounded-xl text-[11px] font-bold border border-emerald-500 bg-emerald-500/20 text-emerald-300 transition';
+        } else if (active && t.startsWith('Tier 2')) {
+          btn.className = 'tier-pill py-2 px-2 rounded-xl text-[11px] font-bold border border-amber-500 bg-amber-500/20 text-amber-300 transition';
+        } else if (active && t.startsWith('Tier 3')) {
+          btn.className = 'tier-pill py-2 px-2 rounded-xl text-[11px] font-bold border border-rose-500 bg-rose-500/20 text-rose-300 transition';
+        } else {
+          btn.className = 'tier-pill py-2 px-2 rounded-xl text-[11px] font-bold border border-slate-700 bg-slate-800 text-slate-400 transition';
+        }
+      });
+    }
+
+    function setPayment(method) {
+      document.getElementById('jobPayment').value = method;
+      const styles = {
+        'Cash': ['payBtnCash', 'border-emerald-500 bg-emerald-500/20 text-emerald-300'],
+        'Transfer': ['payBtnTransfer', 'border-sky-500 bg-sky-500/20 text-sky-300'],
+        'Pending Debt': ['payBtnDebt', 'border-amber-500 bg-amber-500/20 text-amber-300']
+      };
+      Object.entries(styles).forEach(([k, [id, activeCls]]) => {
+        const el = document.getElementById(id);
+        el.className = `py-2.5 rounded-xl text-xs font-bold border transition ${k === method ? activeCls : 'border-slate-700 bg-slate-800 text-slate-400'}`;
+      });
+    }
+
+    function handleSaveJob(e) {
+      e.preventDefault();
+      const job = {
+        id: 'j_' + Date.now(),
+        type: 'job',
+        date: document.getElementById('jobDate').value || todayISO(),
+        time: document.getElementById('jobTime').value || nowTimeHHMM(),
+        desc: document.getElementById('jobDesc').value.trim(),
+        qty: Math.max(1, Number(document.getElementById('jobQty').value) || 1),
+        unitPrice: Number(document.getElementById('jobUnitPrice').value) || 0,
+        amount: Number(document.getElementById('jobTotal').value) || 0,
+        customer: document.getElementById('jobCustomer').value.trim() || 'Walk-in',
+        tier: document.getElementById('jobTier').value,
+        payment: document.getElementById('jobPayment').value,
+        corperReferral: document.getElementById('jobCorperRef').checked
+      };
+      records.unshift(job);
+      saveRecords();
+
+      document.getElementById('jobDesc').value = '';
+      document.getElementById('jobUnitPrice').value = '';
+      document.getElementById('jobQty').value = 1;
+      document.getElementById('jobTotal').value = '';
+      document.getElementById('jobCustomer').value = '';
+      document.getElementById('jobCorperRef').checked = false;
+      activeServiceId = null;
+      document.getElementById('bargainContainer').classList.add('hidden');
+      renderServiceMenu();
+      document.getElementById('dashboardDate').value = job.date;
+      toast('Job saved!');
+      switchTab('dashboard');
+    }
+
+    function openWhatsAppReceipt() {
+      const desc = document.getElementById('jobDesc').value.trim() || 'Print/ICT Job';
+      const qty = Math.max(1, Number(document.getElementById('jobQty').value) || 1);
+      const total = Number(document.getElementById('jobTotal').value) || 0;
+      const cust = document.getElementById('jobCustomer').value.trim() || 'Valued Customer';
+      const pay = document.getElementById('jobPayment').value;
+      const date = document.getElementById('jobDate').value || todayISO();
+      const time = document.getElementById('jobTime').value || nowTimeHHMM();
+
+      const msg = `PrintOps Receipt (${date} ${time})%0A` +
+        `Customer: ${encodeURIComponent(cust)}%0A` +
+        `Job: ${encodeURIComponent(desc)} x${qty}%0A` +
+        `Total: ${encodeURIComponent(naira(total))}%0A` +
+        `Status: ${encodeURIComponent(pay)}%0A` +
+        `Thank you for your patronage!`;
+      window.open(`https://wa.me/?text=${msg}`, '_blank');
+    }
+
+    // ---- Expenses & Records ----
+    function selectExpensePreset(item, amount, isFuel) {
+      document.getElementById('expItem').value = item;
+      document.getElementById('expAmount').value = amount === '' ? '' : amount;
+      document.getElementById('fuelHelper').classList.toggle('hidden', !isFuel);
+      if (isFuel) document.getElementById('fuelLitresInput').value = 1;
+    }
+
+    function setFuelLitres(l) {
+      document.getElementById('fuelLitresInput').value = l;
+      document.getElementById('expItem').value = `Generator Fuel (${l}L @ ₦1,200/L)`;
+      document.getElementById('expAmount').value = Math.round(l * 1200);
+    }
+
+    function calcFuelFromInput() {
+      const l = Number(document.getElementById('fuelLitresInput').value) || 0;
+      if (l > 0) {
+        document.getElementById('expItem').value = `Generator Fuel (${l}L @ ₦1,200/L)`;
+        document.getElementById('expAmount').value = Math.round(l * 1200);
+      }
+    }
+
+    function handleSaveExpense(e) {
+      e.preventDefault();
+      const exp = {
+        id: 'e_' + Date.now(),
+        type: 'expense',
+        date: document.getElementById('expDate').value || todayISO(),
+        time: nowTimeHHMM(),
+        desc: document.getElementById('expItem').value.trim(),
+        amount: Number(document.getElementById('expAmount').value) || 0,
+        customer: '—',
+        tier: '',
+        payment: 'Cash',
+        qty: 1,
+        unitPrice: 0,
+        corperReferral: false
+      };
+      records.unshift(exp);
+      saveRecords();
+      document.getElementById('expItem').value = '';
+      document.getElementById('expAmount').value = '';
+      document.getElementById('fuelHelper').classList.add('hidden');
+      renderHistory();
+      toast('Expense logged!');
+    }
+
+    function setHistoryFilter(f) {
+      historyFilter = f;
+      document.querySelectorAll('.hist-chip').forEach(btn => {
+        const active = btn.dataset.filter === f;
+        btn.className = `hist-chip px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition ${active ? 'bg-emerald-500 text-slate-950 border-emerald-500' : 'bg-slate-800 text-slate-300 border-slate-700'}`;
+      });
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const q = document.getElementById('historySearch').value.trim().toLowerCase();
+      const list = records.filter(r => {
+        if (historyFilter === 'job' && r.type !== 'job') return false;
+        if (historyFilter === 'expense' && r.type !== 'expense') return false;
+        if (historyFilter === 'debt' && !(r.type === 'job' && r.payment === 'Pending Debt')) return false;
+        if (historyFilter === 'tier3' && !(r.type === 'job' && r.tier && r.tier.startsWith('Tier 3'))) return false;
+        if (q) {
+          const hay = `${r.desc} ${r.customer} ${r.tier} ${r.payment} ${r.date} ${r.time || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById('historyList');
+      const empty = document.getElementById('historyEmpty');
+      if (list.length === 0) {
+        container.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      container.innerHTML = list.map(r => {
+        const isJob = r.type === 'job';
+        const isDebt = isJob && r.payment === 'Pending Debt';
+        let tierBadge = '';
+        if (isJob && r.tier) {
+          if (r.tier.startsWith('Tier 1')) tierBadge = '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">Tier 1</span>';
+          else if (r.tier.startsWith('Tier 2')) tierBadge = '<span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px] font-bold">Tier 2</span>';
+          else tierBadge = '<span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 text-[10px] font-bold">Tier 3</span>';
+        }
+        return `
+          <div class="rounded-xl p-3 border ${isJob ? (isDebt ? 'bg-amber-500/5 border-amber-500/30' : 'bg-slate-950/60 border-slate-800') : 'bg-rose-500/5 border-rose-500/25'} space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-white truncate">${esc(r.desc)}${isJob && r.qty > 1 ? ` <span class="text-slate-400 font-medium">×${r.qty}</span>` : ''}</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">${r.date}${r.time ? ` &bull; ${esc(r.time)}` : ''} &bull; ${isJob ? esc(r.customer) : 'Shop Expense'}${r.corperReferral ? ' &bull; <span class="text-emerald-400 font-semibold">Corper Ref</span>' : ''}</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="text-sm font-extrabold ${isJob ? (isDebt ? 'text-amber-300' : 'text-emerald-400') : 'text-rose-400'}">${isJob ? '+' : '-'}${maskMoney(r.amount)}</p>
+                <p class="text-[11px] font-semibold ${isDebt ? 'text-amber-300' : 'text-slate-400'}">${esc(r.payment)}</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-0.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${tierBadge}
+                ${isDebt ? `
+                  <button onclick="markPaid('${r.id}', 'Cash')" class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">Paid Cash</button>
+                  <button onclick="markPaid('${r.id}', 'Transfer')" class="px-2 py-0.5 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30 text-[10px] font-bold">Paid Transfer</button>
+                ` : ''}
+              </div>
+              <button onclick="deleteRecord('${r.id}')" class="text-[11px] font-semibold text-rose-400 hover:underline">Delete</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function markPaid(id, method) {
+      const r = records.find(x => x.id === id);
+      if (!r) return;
+      r.payment = method;
+      saveRecords();
+      renderHistory();
+      renderDashboard();
+      toast(`Marked paid via ${method}`);
+    }
+
+    function deleteRecord(id) {
+      records = records.filter(x => x.id !== id);
+      saveRecords();
+      renderHistory();
+      renderDashboard();
+      toast('Deleted');
+    }
+
+    // ---- CSV Export ----
+    function csvEsc(v) {
+      const s = String(v ?? '');
+      return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    }
+
+    function exportCSV() {
+      const headers = ['Date', 'Time', 'Type', 'Customer', 'Description', 'Qty', 'Confidentiality', 'Payment', 'Corper Referral', 'Amount (₦)'];
+      const rows = records.map(r => [
+        r.date,
+        r.time || '',
+        r.type === 'job' ? 'Job' : 'Expense',
+        r.customer,
+        r.desc,
+        r.qty || 1,
+        r.tier || '—',
+        r.payment,
+        r.corperReferral ? 'Yes' : 'No',
+        r.type === 'job' ? r.amount : -r.amount
+      ].map(csvEsc).join(','));
+      const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `printops-log-${todayISO()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast('CSV exported!');
+    }
+
+    function openClearModal() { document.getElementById('confirmModal').classList.remove('hidden'); }
+    function closeClearModal() { document.getElementById('confirmModal').classList.add('hidden'); }
+    function confirmClearAll() {
+      records = [];
+      saveRecords();
+      closeClearModal();
+      renderHistory();
+      renderDashboard();
+      toast('All records cleared');
+    }
+
+    // ---- Init ----
+    (function init() {
+      const t = todayISO();
+      const now = nowTimeHHMM();
+      document.getElementById('dashboardDate').value = t;
+      document.getElementById('jobDate').value = t;
+      document.getElementById('jobTime').value = now;
+      document.getElementById('expDate').value = t;
+      loadRecords();
+      loadStockChecklist();
+      loadHikeState();
+      loadSavingsGoal();
+      updatePrivacyBtn();
+      renderServiceMenu();
+      setTier('Tier 1 - Routine');
+      setPayment('Cash');
+      setHistoryFilter('all');
+      renderDashboard();
+    })();
+  </script>
+</body>
+</html>
+
