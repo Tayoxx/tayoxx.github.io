@@ -1,0 +1,35 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Oscarlab",
+  "orientation": "natural",
+  "scope": "/",
+  "short_name": "Tayox",
+  "start_url": "https://x.com/KimwiseUTDSeven/status/2138006081183924455/video/1?I9=o3lV7B1toCqp5lLfDxs&amp;s=19",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "https://x.com/favicon.ico",
+      "type": "image/x-icon",
+      "sizes": "32x32",
+      "isSquare": true,
+      "isPng": false,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 32,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    }
+  ],
+  "id": "Sox",
+  "lang": "en",
+  "display_override": [
+    "window-controls-overlay"
+  ],
+  "categories": [
+    "developer",
+    "developer tools"
+  ]
+}
